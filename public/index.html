@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827"><meta name="description" content="Solicitação e acompanhamento de insumos de laboratório.">
+  <title>Insumos Lab</title><link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div id="app">
+    <main class="auth-wrap" id="auth-view">
+      <section class="auth-brand"><div class="brand-photo" aria-hidden="true"></div><div class="brand-content"><img class="company-logo" src="/assets/sgs-logo.png" alt="SGS"/></div></section>
+      <section class="auth-panel">
+        <div class="mobile-brand"><img class="mobile-company-logo" src="/assets/sgs-logo.png" alt="SGS"/><strong>Insumos Lab</strong></div>
+        <div class="auth-heading"><p class="eyebrow">BEM-VINDO</p><h2>Acesse sua conta</h2><p>Entre para solicitar ou gerenciar insumos.</p></div>
+        <div class="tabs" role="tablist"><button class="tab active" data-auth-tab="login">Entrar</button><button class="tab" data-auth-tab="register">Cadastrar técnico</button></div>
+        <form id="login-form" class="form-stack">
+          <label class="field" id="login-registration-field"><span>Registro funcional</span><input name="registration" autocomplete="username" placeholder="Seu registro" required></label>
+          <label class="field hidden" id="login-name-field"><span>Nome completo</span><input name="name" placeholder="Nome e sobrenome"></label>
+          <label class="field hidden" id="login-shift-field"><span>Turno</span><select name="shift"><option value="">Selecione</option><option value="MORNING">1º turno (manhã)</option><option value="NIGHT">2º turno (noite)</option></select></label>
+          <label class="field" id="login-password-field"><span>Senha</span><input name="password" type="password" autocomplete="current-password" placeholder="Sua senha" required></label>
+          <button class="primary-btn" type="submit" id="auth-submit">Entrar <span>→</span></button>
+        </form>
+        <div class="auth-divider"><span>OU</span></div>
+        <form id="management-form" class="form-stack compact"><label class="field"><span>Acesso da gestão</span><input name="password" type="password" placeholder="Senha da gestão" required></label><button class="secondary-btn" type="submit">Entrar como gestão</button></form>
+        <p class="auth-message" id="auth-message" role="status"></p>
+        <p class="auth-note">Acesso restrito a técnicos e equipe de gestão autorizados.</p>
+      </section>
+    </main>
+
+    <main id="app-view" class="app-view hidden">
+      <aside class="sidebar"><div class="side-brand"><img class="side-company-logo" src="/assets/sgs-logo.png" alt="SGS"/><div><strong>Insumos Lab</strong><small>GESTÃO DE MATERIAIS</small></div></div><nav><button class="nav-link active" data-page="overview"><span>▦</span> Visão geral</button><button class="nav-link technician-only" data-page="new-request"><span>＋</span> Nova solicitação</button><button class="nav-link" data-page="requests"><span>≡</span> Pedidos</button><button class="nav-link" data-page="catalog"><span>▤</span> Catálogo de insumos</button><button class="nav-link management-only hidden" data-page="team"><span>♙</span> Técnicos</button></nav><div class="side-bottom"><div class="user-chip"><div class="avatar" id="user-avatar">U</div><div class="user-meta"><strong id="user-name">Usuário</strong><small id="user-role">Técnico</small></div></div><button id="logout-btn" class="logout-btn">Sair da conta ↗</button></div></aside>
+      <section class="main-area"><header class="topbar"><div><p class="eyebrow">PAINEL DE CONTROLE</p><h1 id="page-title">Visão geral</h1></div><div class="top-actions"><span class="live-dot">● Sistema online</span><button class="icon-btn" id="refresh-btn" title="Atualizar">↻</button></div></header>
+        <div id="content" class="content-area"><div class="loading">Carregando informações...</div></div>
+      </section>
+    </main>
+    <div id="toast" class="toast" role="status"></div>
+  </div>
+  <script type="module" src="/app.js"></script>
+</body></html>
